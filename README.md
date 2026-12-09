@@ -1,69 +1,68 @@
 # backend-boilerplate
 
-NestJS starter with PostgreSQL, Prisma, Better Auth, and organization based multi-tenancy.
+NestJS API starter with PostgreSQL, Prisma, and Better Auth. Each user belongs to one organization.
 
-## Requirements
+## Use this template
 
-- Node.js 22.22.1 or newer
-- pnpm 12
-- PostgreSQL
+1. Click **Use this template** on GitHub, then clone your new repository.
+2. Open it in a coding agent:
+   - Claude Code: run `/setup-project`.
+   - Other agents: say `Follow .claude/skills/setup-project/SKILL.md`.
+3. Answer the questions, then review the changes.
 
-## Setup
+The agent renames the project, creates `.env` with a generated auth secret, runs the checks, and removes this section.
 
-```bash
-pnpm install --frozen-lockfile
-```
+## Run locally
 
-Copy `.env.example` to `.env`, then set:
+Requires Node.js 22.22.1 or newer, pnpm 12, and PostgreSQL.
 
-```env
-NODE_ENV=development
-PORT=8000
-DATABASE_URL=postgresql://postgres:password@localhost:5432/backend_boilerplate?schema=public
-BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
-BETTER_AUTH_URL=http://localhost:8000
-CORS_ALLOWED_ORIGINS=http://localhost:4200
-```
+1. Install dependencies and create `.env`:
 
-Prepare the database and start the API:
+   ```bash
+   pnpm install
+   cp .env.example .env
+   ```
 
-```bash
-pnpm exec prisma migrate dev
-pnpm start:dev
-```
+2. In `.env`, set your PostgreSQL credentials in `DATABASE_URL`, and set `BETTER_AUTH_SECRET` to the output of:
 
-The API is available at `http://localhost:8000/api/v1`.
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+   ```
+
+3. Create the database tables and start the API:
+
+   ```bash
+   pnpm exec prisma migrate dev
+   pnpm start:dev
+   ```
+
+The API runs at `http://localhost:8000/api/v1`.
 
 ## Authentication
 
-Better Auth is mounted at `/api/v1/auth`. Email and password sign-up, sign-in, sign-out, sessions, organizations, members, and invitations use the standard [Better Auth API](https://www.better-auth.com/docs).
+[Better Auth](https://www.better-auth.com/docs) handles sign-up, sign-in, sessions, organizations, and invitations at `/api/v1/auth`. Sessions use HTTP-only cookies, so browser clients must send requests with credentials.
 
-Sessions use HTTP-only cookies. Browser clients must send requests with credentials enabled.
+- Routes require a session unless marked `@AllowAnonymous()`.
+- Each user can belong to one organization.
+- Organization routes only return data from the active organization.
 
-Nest routes are protected globally. Public routes use `@AllowAnonymous()`. Organization routes use the integration's organization decorators and scope every database query by the active organization.
-
-Each user can belong to one organization. Better Auth hooks reject extra memberships, and the database enforces the invariant with a unique membership constraint.
-
-Public routes:
-
-- `GET /api/v1`
-- `GET /api/v1/health`
-- Better Auth authentication routes
-
-Organization scoped routes:
-
-- `GET /api/v1/users`
-- `GET /api/v1/users/:id`
+| Route | Access |
+|---|---|
+| `GET /api/v1` | Public |
+| `GET /api/v1/health` | Public |
+| `/api/v1/auth/*` | Better Auth |
+| `GET /api/v1/users` | Members of the active organization |
+| `GET /api/v1/users/:id` | Members of the active organization |
 
 ## Scripts
 
-```bash
-pnpm start:dev
-pnpm build
-pnpm test
-pnpm test:e2e
-pnpm lint
-```
+| Command | Description |
+|---|---|
+| `pnpm start:dev` | Start with reload on change |
+| `pnpm build` | Build to `dist` |
+| `pnpm test` | Run unit tests |
+| `pnpm test:e2e` | Run HTTP tests |
+| `pnpm lint` | Lint and fix |
 
 ## License
 
