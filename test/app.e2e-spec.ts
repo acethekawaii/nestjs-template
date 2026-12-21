@@ -1,10 +1,10 @@
 import { INestApplication, VersioningType } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
-import { App } from 'supertest/types';
+import type { App } from 'supertest/types.js';
 
-import { AppModule } from '../src/app.module';
-import { PrismaService } from '../src/core/database/prisma.service';
+import { AppModule } from '../src/app.module.js';
+import { PrismaService } from '../src/core/database/prisma.service.js';
 
 describe('Application authentication (e2e)', () => {
   let app: INestApplication<App>;
@@ -37,6 +37,18 @@ describe('Application authentication (e2e)', () => {
 
   it('rejects unauthenticated protected routes', async () => {
     await request(app.getHttpServer()).get('/api/v1/users').expect(401);
+  });
+
+  it('reports the full request path for unmatched routes', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/v1/missing?page=2')
+      .expect(404);
+
+    expect(response.body).toMatchObject({
+      statusCode: 404,
+      error: 'Not Found',
+      path: '/api/v1/missing?page=2',
+    });
   });
 
   afterAll(async () => {

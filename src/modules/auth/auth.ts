@@ -1,12 +1,12 @@
 import { prismaAdapter } from '@better-auth/prisma-adapter';
-import * as bcrypt from 'bcrypt';
+import bcrypt from 'bcrypt';
 import { APIError } from 'better-auth/api';
 import { betterAuth } from 'better-auth';
 import { hashPassword, verifyPassword } from 'better-auth/crypto';
 import { organization } from 'better-auth/plugins';
 
-import { env } from '../../core/config/env.config';
-import { prisma } from '../../core/database/prisma.service';
+import { env } from '../../core/config/env.config.js';
+import { prisma } from '../../core/database/prisma.service.js';
 
 const SINGLE_ORGANIZATION_MESSAGE = 'Users can belong to only one organization';
 

@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 
-import { PrismaService } from '../../core/database/prisma.service';
-import type { OrganizationUser } from './types/users.types';
+import { PrismaService } from '../../core/database/prisma.service.js';
+import type { OrganizationUser } from './types/users.types.js';
 
 const ORGANIZATION_USER_SELECT = {
   id: true,

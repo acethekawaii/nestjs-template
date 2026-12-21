@@ -1,13 +1,9 @@
 import { Controller, Get, NotFoundException, Param } from '@nestjs/common';
-import {
-  OrgRoles,
-  Session,
-  type UserSession,
-} from '@thallesp/nestjs-better-auth';
+import { OrgRoles, Session, type UserSession } from '@thallesp/nestjs-better-auth';
 
-import type { Auth } from '../auth/auth';
-import type { OrganizationUser } from './types/users.types';
-import { UsersService } from './users.service';
+import type { Auth } from '../auth/auth.js';
+import type { OrganizationUser } from './types/users.types.js';
+import { UsersService } from './users.service.js';
 
 type OrganizationSession = UserSession<Auth> & {
   session: {

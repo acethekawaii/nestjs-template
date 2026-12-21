@@ -4,11 +4,11 @@ This file is the canonical repository guidance for coding agents. Tool-specific 
 
 ## Stack
 
-- Node.js 22.22.1 or newer and pnpm 12
-- NestJS 11 and TypeScript 5
+- Node.js 24.15 or newer and pnpm 12
+- NestJS 12 and TypeScript 6, compiled as ECMAScript modules
 - PostgreSQL and Prisma 7
 - Better Auth with the organization plugin
-- Jest 30 and ESLint 10
+- Vitest 5 and ESLint 10
 
 ## Repository Map
 
@@ -35,6 +35,7 @@ This file is the canonical repository guidance for coding agents. Tool-specific 
 - Reuse existing modules and patterns before adding abstractions.
 - Avoid blanket try-catch blocks. Nest exception handling owns transport errors.
 - Make clean cutovers. Update every caller and remove obsolete paths.
+- Write relative imports with the `.js` extension, such as `./users.service.js`.
 
 ## API Contracts
 
@@ -70,9 +71,9 @@ Use the smallest relevant check while editing. Before completion, run the applic
 
 ```bash
 pnpm exec prisma validate
-pnpm exec eslint "src/**/*.ts" "test/**/*.ts" prisma.config.ts
-pnpm exec tsc -p tsconfig.build.json --noEmit
-pnpm test --runInBand
+pnpm exec eslint "src/**/*.ts" "test/**/*.ts" prisma.config.ts "vitest.config*.ts"
+pnpm exec tsc -p tsconfig.json --noEmit
+pnpm test
 ```
 
 Run `pnpm test:e2e` for changed HTTP or application wiring behavior. Supply the required environment and PostgreSQL instance.

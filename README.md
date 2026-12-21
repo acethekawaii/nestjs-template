@@ -12,9 +12,17 @@ NestJS API starter with PostgreSQL, Prisma, and Better Auth. Each user belongs t
 
 The agent renames the project, creates `.env` with a generated auth secret, runs the checks, and removes this section.
 
+## Update dependencies
+
+**Template dependencies age quickly.** If this repository has not been updated in a while, feed this prompt into your AI coding assistant:
+
+```text
+Upgrade all dependencies, including NestJS, to their latest stable versions, majors included. Follow each official migration guide and adopt the new recommended patterns.
+```
+
 ## Run locally
 
-Requires Node.js 22.22.1 or newer, pnpm 12, and PostgreSQL.
+Requires Node.js 24.15 or newer, pnpm 12, and PostgreSQL.
 
 1. Install dependencies and create `.env`:
 

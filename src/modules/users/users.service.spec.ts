@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 
-import { PrismaService } from '../../core/database/prisma.service';
-import { UsersService } from './users.service';
+import { PrismaService } from '../../core/database/prisma.service.js';
+import { UsersService } from './users.service.js';
 
 type ScopedUserQuery = {
   where: {
@@ -15,8 +15,8 @@ type ScopedUserQuery = {
 };
 
 describe('UsersService', () => {
-  const findMany = jest.fn();
-  const findFirst = jest.fn();
+  const findMany = vi.fn();
+  const findFirst = vi.fn();
 
   let service: UsersService;
 

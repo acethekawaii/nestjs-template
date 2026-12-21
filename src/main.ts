@@ -3,8 +3,8 @@ import { VersioningType } from '@nestjs/common';
 
 import helmet from 'helmet';
 
-import { AppModule } from './app.module';
-import { env } from './core/config/env.config';
+import { AppModule } from './app.module.js';
+import { env } from './core/config/env.config.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -29,7 +29,4 @@ async function bootstrap() {
 
   await app.listen(env.PORT, '0.0.0.0');
 }
-bootstrap().catch((error: unknown) => {
-  console.error('Application failed to start:', error);
-  process.exit(1);
-});
+await bootstrap();

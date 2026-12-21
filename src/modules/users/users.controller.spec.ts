@@ -1,10 +1,10 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 
-import type { Auth } from '../auth/auth';
+import type { Auth } from '../auth/auth.js';
 import type { UserSession } from '@thallesp/nestjs-better-auth';
-import { UsersController } from './users.controller';
-import { UsersService } from './users.service';
+import { UsersController } from './users.controller.js';
+import { UsersService } from './users.service.js';
 
 type OrganizationSession = UserSession<Auth> & {
   session: {
@@ -13,7 +13,7 @@ type OrganizationSession = UserSession<Auth> & {
 };
 
 describe('UsersController', () => {
-  const getUser = jest.fn<UsersService['getUser']>();
+  const getUser = vi.fn<UsersService['getUser']>();
 
   let controller: UsersController;
 

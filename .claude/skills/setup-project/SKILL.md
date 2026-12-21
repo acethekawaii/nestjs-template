@@ -74,9 +74,9 @@ Do not read or print `.env` after this step.
 pnpm install --frozen-lockfile
 pnpm exec prisma generate
 pnpm exec prisma validate
-pnpm exec eslint "src/**/*.ts" "test/**/*.ts" prisma.config.ts
-pnpm exec tsc -p tsconfig.build.json --noEmit
-pnpm test --runInBand
+pnpm exec eslint "src/**/*.ts" "test/**/*.ts" prisma.config.ts "vitest.config*.ts"
+pnpm exec tsc -p tsconfig.json --noEmit
+pnpm test
 pnpm test:e2e
 ```
 
